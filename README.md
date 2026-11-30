@@ -492,6 +492,7 @@ If you would like access to our pretrained models, please contact us.
 - **Alexandros Angelakis** - angelakis@csd.uoc.gr (University of Crete, IACM-FORTH)
 
 ## Citation
+STOMA is freely available for use under the terms of the CC BY 4.0 license (see Licence above), provided you attribute the authors. If you use this dataset in your research or work, please cite our manuscript, accepted for publication in Language Resources and Evaluation (Springer):
 ```bibtex
 @article{raptakis2026stoma,
 author = {Raptakis, Michail and Moutzouri, Stavroula and Giannaros, Christos and Kechagia, Anastasia and Simantiraki, Olympia and Angelakis, Alexandros and Stylianou, Yannis and Kafentzis, George P. and Pantazis, Yannis},
