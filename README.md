@@ -498,7 +498,8 @@ author = {Raptakis, Michail and Moutzouri, Stavroula and Giannaros, Christos and
 title = {{STOMA}: A Multi-Speaker Greek Speech Corpus},
 journal = {Language Resources and Evaluation},
 publisher = {Springer},
-year = {2026}
+year = {2026},
+note = {Accepted for publication}
 }
 ``` 
 
