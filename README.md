@@ -484,7 +484,7 @@ python inference.py --text "Οι έρευνες δείχνουν πως ένας
 ```
 
 ## Pretrained model weights
-If you would like access to our pretrained models, please contact us.
+You can find our pretrained models [here](https://huggingface.co/aangelakis/STOMA_models).
 
 ## References
 - **Michail Raptakis** - mrap@csd.uoc.gr (University of Crete, IACM-FORTH)
