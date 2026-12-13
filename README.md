@@ -446,7 +446,7 @@ After generating the alignments, proceed to train the FastSpeech2 model using Ta
 
 ***Configuration Note***: Prior to execution, you must define the absolute path to the dataset within the `db.sh` file.
 
-### Vocoder (HiFI-GAN)
+### Vocoder (HiFi-GAN)
 Vocoder training requires the **ParallelWaveGAN** library. In this implementation, HiFi-GAN models are trained exclusively on the main speakers. These gender-specific vocoders are subsequently utilized for all remaining speakers during synthesis.
 
 To initiate vocoder training, please refer to the standard ESPnet2 recipe instructions provided here: [HiFi-GAN training instructions](https://github.com/kan-bayashi/ParallelWaveGAN/tree/master/egs#run-training-using-espnet2-tts-recipe-within-5-minutes).
@@ -457,7 +457,7 @@ chmod u+x <filename>
 ```
 
 ## Inference Procedure
-To perform speech synthesis, navigate to the `Speakers/inference` directory.
+To use the released voices, see the [Quick start](#quick-start). To run your own trained checkpoints instead, navigate to the `Speakers/inference` directory.
 
 ### Configuration Prerequisites
 Before executing the script, ensure the following:
@@ -474,7 +474,7 @@ Before executing the script, ensure the following:
     You will need to map the configuration entries to these specific files:
     * `normalize_conf` → `feats_stats.npz`
     * `pitch_normalize_conf` → `pitch_stats.npz`
-    * `energy_normalize_conf` → `energy_stats`
+    * `energy_normalize_conf` → `energy_stats.npz`
 
 ### Execution
 Run the inference script as follows:
@@ -484,7 +484,42 @@ python inference.py --text "Οι έρευνες δείχνουν πως ένας
 ```
 
 ## Pretrained model weights
-You can find our pretrained models [here](https://huggingface.co/aangelakis/STOMA_models).
+Ready-to-use voices (FastSpeech2 + HiFi-GAN) are on Hugging Face, one repository per speaker, with audio samples:
+
+| Speaker | Model |
+|---|---|
+| F | [aangelakis/stoma-fastspeech2-F](https://huggingface.co/aangelakis/stoma-fastspeech2-F) |
+| F1 | [aangelakis/stoma-fastspeech2-F1](https://huggingface.co/aangelakis/stoma-fastspeech2-F1) |
+| F2 | [aangelakis/stoma-fastspeech2-F2](https://huggingface.co/aangelakis/stoma-fastspeech2-F2) |
+| M | [aangelakis/stoma-fastspeech2-M](https://huggingface.co/aangelakis/stoma-fastspeech2-M) |
+| M1 | [aangelakis/stoma-fastspeech2-M1](https://huggingface.co/aangelakis/stoma-fastspeech2-M1) |
+| M2 | [aangelakis/stoma-fastspeech2-M2](https://huggingface.co/aangelakis/stoma-fastspeech2-M2) |
+
+The original training checkpoints are in [aangelakis/STOMA_models](https://huggingface.co/aangelakis/STOMA_models).
+
+### Quick start
+No path editing is needed. Install [espeak-ng](https://github.com/espeak-ng/espeak-ng), then, with Python 3.12:
+
+```bash
+pip install "setuptools<81" wheel
+pip install torch espnet espnet_model_zoo pyworld phonemizer h5py soundfile
+pip install --no-build-isolation parallel_wavegan
+```
+
+```python
+import scipy.signal, scipy.signal.windows
+import soundfile as sf
+from espnet2.bin.tts_inference import Text2Speech
+from espnet2.text.phoneme_tokenizer import PhonemeTokenizer
+
+scipy.signal.kaiser = scipy.signal.windows.kaiser  # needed by parallel_wavegan
+g2p = PhonemeTokenizer("espeak_ng_greek")
+tts = Text2Speech.from_pretrained("aangelakis/stoma-fastspeech2-F")
+wav = tts(" ".join(g2p.text2tokens("Καλημέρα σας.")))["wav"]
+sf.write("out.wav", wav.cpu().numpy(), tts.fs)
+```
+
+On Windows, first set `PHONEMIZER_ESPEAK_LIBRARY` to the path of `libespeak-ng.dll`.
 
 ## References
 - **Michail Raptakis** - mrap@csd.uoc.gr (University of Crete, IACM-FORTH)
@@ -492,7 +527,7 @@ You can find our pretrained models [here](https://huggingface.co/aangelakis/STOM
 - **Alexandros Angelakis** - angelakis@csd.uoc.gr (University of Crete, IACM-FORTH)
 
 ## Citation
-STOMA is freely available for use under the terms of the CC BY 4.0 license (see Licence above), provided you attribute the authors. If you use this dataset in your research or work, please cite our manuscript, accepted for publication in Language Resources and Evaluation (Springer):
+STOMA is freely available for use under the terms of the CC BY 4.0 license (see Licence below), provided you attribute the authors. If you use this dataset in your research or work, please cite our manuscript, accepted for publication in Language Resources and Evaluation (Springer):
 ```bibtex
 @article{raptakis2026stoma,
 author = {Raptakis, Michail and Moutzouri, Stavroula and Giannaros, Christos and Kechagia, Anastasia and Simantiraki, Olympia and Angelakis, Alexandros and Stylianou, Yannis and Kafentzis, George P. and Pantazis, Yannis},
