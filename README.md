@@ -484,6 +484,8 @@ python inference.py --text "Οι έρευνες δείχνουν πως ένας
 ```
 
 ## Pretrained model weights
+Try the voices interactively in the [STOMA Greek TTS Space](https://huggingface.co/spaces/aangelakis/stoma-greek-tts).
+
 Ready-to-use voices (FastSpeech2 + HiFi-GAN) are on Hugging Face, one repository per speaker, with audio samples:
 
 | Speaker | Model |
