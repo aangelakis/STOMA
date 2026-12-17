@@ -531,13 +531,17 @@ On Windows, first set `PHONEMIZER_ESPEAK_LIBRARY` to the path of `libespeak-ng.d
 ## Citation
 STOMA is freely available for use under the terms of the CC BY 4.0 license (see Licence below), provided you attribute the authors. If you use this dataset in your research or work, please cite our manuscript, accepted for publication in Language Resources and Evaluation (Springer):
 ```bibtex
-@article{raptakis2026stoma,
-author = {Raptakis, Michail and Moutzouri, Stavroula and Giannaros, Christos and Kechagia, Anastasia and Simantiraki, Olympia and Angelakis, Alexandros and Stylianou, Yannis and Kafentzis, George P. and Pantazis, Yannis},
-title = {{STOMA}: A Multi-Speaker Greek Speech Corpus},
-journal = {Language Resources and Evaluation},
-publisher = {Springer},
-year = {2026},
-note = {Accepted for publication}
+@article{Raptakis2026,
+  author  = {Raptakis, Michail and Moutzouri, Stavroula Maria and Giannaros, Christos and Kechagia, Anastasia and Simantiraki, Olympia and Angelakis, Alexandros and Stylianou, Yannis and Kafentzis, George P. and Pantazis, Yannis},
+  title   = {{STOMA}: a multi-speaker {Greek} speech corpus},
+  journal = {Language Resources and Evaluation},
+  year    = {2026},
+  volume  = {61},
+  number  = {1},
+  pages   = {11},
+  issn    = {1574-0218},
+  doi     = {10.1007/s10579-026-09973-1},
+  url     = {https://doi.org/10.1007/s10579-026-09973-1}
 }
 ``` 
 
